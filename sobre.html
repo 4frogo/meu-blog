@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre | TechBlog</title>
+    <link rel="stylesheet" href="blog.css">
+    <style>
+        .page-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 8rem 2rem 4rem;
+        }
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .page-header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .about-content {
+            display: grid;
+            gap: 2rem;
+        }
+        .about-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+        }
+        .about-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+        }
+        .about-card h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--accent-violet);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .about-card h2 .icon {
+            font-size: 1.5rem;
+        }
+        .about-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        .stat-item {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .stat-item .number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-item .label {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+        .team-section {
+            margin-top: 3rem;
+        }
+        .team-section h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        .team-member {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .team-member:hover {
+            border-color: var(--accent-violet);
+            transform: translateY(-4px);
+        }
+        .team-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient-hero);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+        .team-member h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        .team-member .role {
+            color: var(--accent-violet);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .team-member .bio {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 0.75rem;
+        }
+        .cta-section {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(236, 72, 153, 0.15) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .cta-section h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .cta-section p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        .cta-section a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: var(--gradient-hero);
+            border-radius: 12px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+        .cta-section a:hover {
+            transform: scale(1.05);
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            transition: color 0.3s ease;
+        }
+        .back-link:hover {
+            color: var(--accent-violet);
+        }
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <span>TECH</span>BLOG
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="#">Artigos</a></li>
+                <li><a href="#">Sobre</a></li>
+                <li><a href="#">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-container">
+            <a href="index.html" class="back-link">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Voltar ao início
+            </a>
+
+            <div class="page-header">
+                <h1>Sobre o <span style="background: var(--gradient-hero); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">TechBlog</span></h1>
+                <p>Conectando profissionais e entusiastas às tendências que moldam o futuro da tecnologia.</p>
+            </div>
+
+            <div class="about-content">
+                <div class="about-card">
+                    <h2><span class="icon">🎯</span> Nossa Missão</h2>
+                    <p>O TechBlog nasceu com o objetivo de democratizar o conhecimento tecnológico. Acreditamos que entender as tendências de IA, desenvolvimento de software e inovação digital não deveria ser exclusividade de poucos. Nossa missão é entregar conteúdo de alta qualidade, acessível e relevante para profissionais em todos os níveis de experiência.</p>
+                </div>
+
+                <div class="about-card">
+                    <h2><span class="icon">💡</span> O Que Oferecemos</h2>
+                    <p>Publicamos artigos aprofundados sobre inteligência artificial, desenvolvimento web, cloud computing, cybersecurity e DevOps. Cada conteúdo é pesquisado e escrito por especialistas da indústria, garantindo que você receba informações precisas, práticas e atualizadas sobre o que há de mais relevante no mercado.</p>
+                </div>
+
+                <div class="about-card">
+                    <h2><span class="icon">🤝</span> Nossa Abordagem</h2>
+                    <p>Valorizamos a transparência, a qualidade e o compromisso com nossos leitores. Não публикуем conteúdo por publicar — cada artigo passa por um rigoroso processo de pesquisa e revisão. Priorizamos a experiência do usuário em nosso site, oferecendo uma navegação fluida e uma leitura agradável em qualquer dispositivo.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="number">50+</div>
+                        <div class="label">Artigos Publicados</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number">10K+</div>
+                        <div class="label">Leitores Mensais</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number">5</div>
+                        <div class="label">Categorias</div>
+                    </div>
+                </div>
+
+                <div class="team-section">
+                    <h2>Equipe</h2>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <div class="team-avatar">AS</div>
+                            <h3>Ana Silva</h3>
+                            <span class="role">Editora-chefe</span>
+                            <p class="bio">Especialista em IA e machine learning com 8 anos de experiência na indústria tech.</p>
+                        </div>
+                        <div class="team-member">
+                            <div class="team-avatar">MJ</div>
+                            <h3>Marcos Junior</h3>
+                            <span class="role">Desenvolvedor Sênior</span>
+                            <p class="bio">Arquiteto de soluções cloud com certificação AWS e GCP.</p>
+                        </div>
+                        <div class="team-member">
+                            <div class="team-avatar">CR</div>
+                            <h3>Carlos Rocha</h3>
+                            <span class="role">Especialista Security</span>
+                            <p class="bio">Consultor de cybersecurity com foco em segurança ofensiva.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <h2>Faça Parte da Nossa Comunidade</h2>
+                    <p>Inscreva-se na nossa newsletter e receba os melhores artigos diretamente no seu email.</p>
+                    <a href="index.html#newsletter">
+                        Inscrever-se Agora
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 <span>TechBlog</span> // Todos os direitos reservados</p>
+            <p style="color: var(--text-muted);">Feito com ☕ e código</p>
+        </div>
+    </footer>
+</body>
+</html>
