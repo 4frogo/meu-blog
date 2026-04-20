@@ -12,6 +12,10 @@
             <a href="index.html" class="logo">
                 <span>TECH</span>BLOG
             </a>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Buscar artigos...">
+                <button id="search-btn">🔍</button>
+            </div>
             <ul class="nav-links">
                 <li><a href="index.html">Início</a></li>
                 <li><a href="artigo-gpt5.html">Artigos</a></li>
@@ -591,5 +595,36 @@
             <p style="color: var(--text-muted);">Feito com ☕ e código</p>
         </div>
     </footer>
+
+    <script>
+        const articles = [
+            { title: 'O Futuro da IA Generativa', file: 'artigo-ia-generativa.html', category: 'Inteligência Artificial' },
+            { title: 'GPT-5: O Que Esperar da Próxima Geração', file: 'artigo-gpt5.html', category: 'Inteligência Artificial' },
+            { title: 'Arquiteturas Serverless Escaláveis', file: 'artigo-serverless.html', category: 'Cloud Computing' },
+            { title: 'Zero Trust: A Nova Era da Segurança', file: 'artigo-zerotrust.html', category: 'Cybersecurity' },
+            { title: 'Next.js 16: O Que Há de Novo', file: 'artigo-nextjs16.html', category: 'Desenvolvimento' },
+            { title: 'Kubernetes em 2026: Melhores Práticas', file: 'artigo-kubernetes.html', category: 'DevOps' }
+        ];
+
+        const searchInput = document.getElementById('search-input');
+        const searchBtn = document.getElementById('search-btn');
+
+        function search() {
+            const query = searchInput.value.toLowerCase().trim();
+            if (!query) return;
+            
+            const found = articles.find(a => a.title.toLowerCase().includes(query));
+            if (found) {
+                window.location.href = found.file;
+            } else {
+                alert('Artigo não encontrado. Tente buscar por outro termo.');
+            }
+        }
+
+        searchBtn.addEventListener('click', search);
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') search();
+        });
+    </script>
 </body>
 </html>
