@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | TechBlog Admin</title>
+    <link rel="stylesheet" href="blog.css">
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 400px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 2.5rem;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            border-color: var(--accent-violet);
+        }
+
+        .form-group input.error {
+            border-color: #ef4444;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 0.875rem;
+            background: var(--gradient-hero);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .login-footer a {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-decoration: none;
+        }
+
+        .login-footer a:hover {
+            color: var(--text-secondary);
+        }
+
+        .attempts-info {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <h1>🔐 Admin Login</h1>
+                <p>Digite sua senha para acessar o painel</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                    <p class="error-message" id="errorMsg">Senha incorreta. Tente novamente.</p>
+                </div>
+                <button type="submit" class="btn-login">Entrar</button>
+            </form>
+            <div class="attempts-info">
+                <span id="attempts">3</span> tentativas restantes
+            </div>
+            <div class="login-footer">
+                <a href="index.html">← Voltar ao blog</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'techblog_admin_auth';
+        const DEFAULT_PASSWORD = 'admin123';
+        let attempts = 3;
+
+        const savedPassword = localStorage.getItem('techblog_admin_password');
+        if (!savedPassword) {
+            localStorage.setItem('techblog_admin_password', DEFAULT_PASSWORD);
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const enteredPassword = document.getElementById('password').value;
+            const correctPassword = localStorage.getItem('techblog_admin_password');
+
+            if (enteredPassword === correctPassword) {
+                sessionStorage.setItem(STORAGE_KEY, 'authenticated');
+                window.location.href = 'admin.html';
+            } else {
+                attempts--;
+                document.getElementById('attempts').textContent = attempts;
+                document.getElementById('password').classList.add('error');
+                document.getElementById('errorMsg').classList.add('show');
+                document.getElementById('password').value = '';
+
+                if (attempts <= 0) {
+                    alert('Você excedeu o número de tentativas. Tente novamente mais tarde.');
+                    document.getElementById('password').disabled = true;
+                    document.querySelector('.btn-login').disabled = true;
+                }
+            }
+        });
+
+        document.getElementById('password').addEventListener('input', function() {
+            document.getElementById('password').classList.remove('error');
+            document.getElementById('errorMsg').classList.remove('show');
+        });
+    </script>
+</body>
+</html>

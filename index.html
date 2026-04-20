@@ -17,21 +17,90 @@
                 <li><a href="#">Artigos</a></li>
                 <li><a href="sobre.html">Sobre</a></li>
                 <li><a href="contato.html">Contato</a></li>
+                <li><a href="login.html">Admin</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <section class="hero">
-            <div class="hero-badge">
-                <span class="dot"></span>
-                Conteúdo Exclusivo
-            </div>
-            <h1>O futuro da <span>tecnologia</span> está aqui</h1>
-            <p>Insights profundos sobre IA, desenvolvimento e inovação para profissionais que buscam estar à frente.</p>
-        </section>
+        <div class="layout-container">
+            <aside class="sidebar-left">
+                <div class="widget">
+                    <h3>Categorias</h3>
+                    <nav class="categories-list">
+                        <a href="#" class="category-item active">
+                            <span class="cat-icon">🏠</span>
+                            <span class="cat-name">Todas</span>
+                            <span class="cat-count">21</span>
+                        </a>
+                        <a href="#" class="category-item">
+                            <span class="cat-icon">🤖</span>
+                            <span class="cat-name">Inteligência Artificial</span>
+                            <span class="cat-count">4</span>
+                        </a>
+                        <a href="#" class="category-item">
+                            <span class="cat-icon">💻</span>
+                            <span class="cat-name">Desenvolvimento</span>
+                            <span class="cat-count">8</span>
+                        </a>
+                        <a href="#" class="category-item">
+                            <span class="cat-icon">☁️</span>
+                            <span class="cat-name">Cloud Computing</span>
+                            <span class="cat-count">4</span>
+                        </a>
+                        <a href="#" class="category-item">
+                            <span class="cat-icon">🔒</span>
+                            <span class="cat-name">Cybersecurity</span>
+                            <span class="cat-count">4</span>
+                        </a>
+                        <a href="#" class="category-item">
+                            <span class="cat-icon">⚙️</span>
+                            <span class="cat-name">DevOps</span>
+                            <span class="cat-count">3</span>
+                        </a>
+                    </nav>
+                </div>
 
-        <section class="grid-posts">
+                <div class="widget">
+                    <h3>Tags Populares</h3>
+                    <div class="tags-flex">
+                        <span class="tag">#javascript</span>
+                        <span class="tag">#python</span>
+                        <span class="tag">#react</span>
+                        <span class="tag">#aws</span>
+                        <span class="tag">#docker</span>
+                        <span class="tag">#kubernetes</span>
+                        <span class="tag">#ai</span>
+                        <span class="tag">#machine-learning</span>
+                        <span class="tag">#typescript</span>
+                        <span class="tag">#devops</span>
+                        <span class="tag">#terraform</span>
+                        <span class="tag">#rust</span>
+                        <span class="tag">#golang</span>
+                    </div>
+                </div>
+
+                <div class="widget newsletter">
+                    <h3>Newsletter</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Receba os melhores artigos diretamente no seu email.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="seu@email.com">
+                        <button type="submit">Inscrever</button>
+                    </form>
+                </div>
+            </aside>
+
+            <div class="content-right">
+                <section class="hero">
+                    <div class="hero-badge">
+                        <span class="dot"></span>
+                        Conteúdo Exclusivo
+                    </div>
+                    <h1>O futuro da <span>tecnologia</span> está aqui</h1>
+                    <p>Insights profundos sobre IA, desenvolvimento e inovação para profissionais que buscam estar à frente.</p>
+                </section>
+
+                <section class="grid-posts">
             <article class="post featured">
                 <a href="#">
                     <div class="post-image">
@@ -515,67 +584,8 @@
                 </a>
             </article>
         </section>
-
-        <section class="sidebar-section">
-            <div class="widget">
-                <h3>Categorias</h3>
-                <div class="categories-grid">
-                    <a href="#" class="category-card">
-                        <span class="icon">🤖</span>
-                        <span class="name">Inteligência Artificial</span>
-                        <span class="count">4 artigos</span>
-                    </a>
-                    <a href="#" class="category-card">
-                        <span class="icon">💻</span>
-                        <span class="name">Desenvolvimento</span>
-                        <span class="count">8 artigos</span>
-                    </a>
-                    <a href="#" class="category-card">
-                        <span class="icon">☁️</span>
-                        <span class="name">Cloud Computing</span>
-                        <span class="count">4 artigos</span>
-                    </a>
-                    <a href="#" class="category-card">
-                        <span class="icon">🔒</span>
-                        <span class="name">Cybersecurity</span>
-                        <span class="count">4 artigos</span>
-                    </a>
-                    <a href="#" class="category-card">
-                        <span class="icon">⚙️</span>
-                        <span class="name">DevOps</span>
-                        <span class="count">3 artigos</span>
-                    </a>
-                </div>
             </div>
-
-            <div class="widget">
-                <h3>Tags Populares</h3>
-                <div class="tags-flex">
-                    <span class="tag">#javascript</span>
-                    <span class="tag">#python</span>
-                    <span class="tag">#react</span>
-                    <span class="tag">#aws</span>
-                    <span class="tag">#docker</span>
-                    <span class="tag">#kubernetes</span>
-                    <span class="tag">#ai</span>
-                    <span class="tag">#machine-learning</span>
-                    <span class="tag">#typescript</span>
-                    <span class="tag">#devops</span>
-                    <span class="tag">#terraform</span>
-                    <span class="tag">#rust</span>
-                    <span class="tag">#golang</span>
-                </div>
-            </div>
-
-            <div class="widget newsletter" id="newsletter">
-                <h3>Newsletter</h3>
-                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Receba os melhores artigos diretamente no seu email.</p>
-                <form class="newsletter-form">
-                    <input type="email" placeholder="seu@email.com">
-                    <button type="submit">Inscrever</button>
-                </form>
-            </div>
-        </section>
+        </div>
     </main>
 
     <footer>
