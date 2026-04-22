@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="blog.css">
 </head>
 <body>
+    <div class="progress-bar"></div>
     <header>
         <nav>
             <a href="index.html" class="logo">
@@ -621,9 +622,27 @@
             }
         }
 
-        searchBtn.addEventListener('click', search);
+searchBtn.addEventListener('click', search);
         searchInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') search();
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.post, .widget, .category-item').forEach(el => {
+            el.style.animationPlayState = 'paused';
+            observer.observe(el);
         });
     </script>
 </body>

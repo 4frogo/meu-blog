@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="blog.css">
 </head>
 <body>
+    <div class="progress-bar"></div>
     <header>
         <nav>
             <a href="index.html" class="logo">
@@ -99,6 +100,48 @@
             <div class="article-navigation">
                 <a href="index.html" class="back-link">← Voltar para Home</a>
             </div>
+
+            <section class="comments-section">
+                <h3>Comentários (<span id="comment-count">0</span>)</h3>
+                
+                <form class="comment-form" id="comment-form">
+                    <div class="comment-inputs">
+                        <input type="text" id="comment-name" placeholder="Seu nome" required>
+                        <input type="email" id="comment-email" placeholder="Seu email" required>
+                    </div>
+                    <textarea id="comment-text" placeholder="Escreva seu comentário..." required></textarea>
+                    <button type="submit" class="submit-btn">Postar Comentário</button>
+                </form>
+
+                <div class="comments-list" id="comments-list"></div>
+            </section>
+
+            <section class="related-articles">
+                <h3>Artigos Relacionados</h3>
+                <div class="related-grid">
+                    <a href="artigo-gpt5.html" class="related-card">
+                        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=300&q=80" alt="GPT-5">
+                        <div class="related-content">
+                            <h4>GPT-5: O Que Esperar</h4>
+                            <span>Inteligência Artificial</span>
+                        </div>
+                    </a>
+                    <a href="artigo-kubernetes.html" class="related-card">
+                        <img src="https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?w=300&q=80" alt="Kubernetes">
+                        <div class="related-content">
+                            <h4>Kubernetes 2026</h4>
+                            <span>DevOps</span>
+                        </div>
+                    </a>
+                    <a href="artigo-nextjs16.html" class="related-card">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=300&q=80" alt="Next.js">
+                        <div class="related-content">
+                            <h4>Next.js 16</h4>
+                            <span>Desenvolvimento</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
         </article>
     </main>
 
@@ -108,5 +151,49 @@
             <p style="color: var(--text-muted);">Feito com ☕ e código</p>
         </div>
     </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.querySelector('.progress-bar').style.width = scrolled + '%';
+        });
+
+        const comments = JSON.parse(localStorage.getItem('comments-ia') || '[]');
+        const commentsList = document.getElementById('comments-list');
+        const commentCount = document.getElementById('comment-count');
+
+        function renderComments() {
+            commentsList.innerHTML = comments.map(c => `
+                <div class="comment">
+                    <div class="comment-header">
+                        <div class="comment-avatar">${c.name.charAt(0).toUpperCase()}</div>
+                        <div class="comment-info">
+                            <div class="comment-name">${c.name}</div>
+                            <div class="comment-date">${c.date}</div>
+                        </div>
+                    </div>
+                    <div class="comment-text">${c.text}</div>
+                </div>
+            `).join('');
+            commentCount.textContent = comments.length;
+        }
+
+        renderComments();
+
+        document.getElementById('comment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('comment-name').value;
+            const text = document.getElementById('comment-text').value;
+            const date = new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'short', year: 'numeric' });
+            
+            comments.push({ name, text, date });
+            localStorage.setItem('comments-ia', JSON.stringify(comments));
+            
+            renderComments();
+            this.reset();
+        });
+    </script>
 </body>
 </html>

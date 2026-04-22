@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="blog.css">
 </head>
 <body>
+    <div class="progress-bar"></div>
     <header>
         <nav>
             <a href="index.html" class="logo"><span>TECH</span>BLOG</a>
@@ -64,15 +65,40 @@
                     <button class="share-btn">LinkedIn</button>
                 </div>
             </div>
-            <div class="article-navigation">
+<div class="article-navigation">
                 <a href="index.html" class="back-link">← Voltar para Home</a>
             </div>
+            <section class="related-articles">
+                <h3>Artigos Relacionados</h3>
+                <div class="related-grid">
+                    <a href="artigo-ia-generativa.html" class="related-card">
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=300&q=80" alt="IA Generativa">
+                        <div class="related-content"><h4>IA Generativa</h4><span>Inteligência Artificial</span></div>
+                    </a>
+                    <a href="artigo-serverless.html" class="related-card">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=300&q=80" alt="Serverless">
+                        <div class="related-content"><h4>Serverless</h4><span>Cloud Computing</span></div>
+                    </a>
+                    <a href="artigo-zerotrust.html" class="related-card">
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=300&q=80" alt="Zero Trust">
+                        <div class="related-content"><h4>Zero Trust</h4><span>Cybersecurity</span></div>
+                    </a>
+                </div>
+            </section>
         </article>
     </main>
     <footer>
         <div class="footer-content">
-            <p>&copy; 2026 <span>TechBlog</span> // <a href="politica-de-privacidade.html" style="color: var(--text-muted); text-decoration: none;">Política de Privacidade</a></p>
+            <p>&copy; 2026 <span>TechBlog</span></p>
         </div>
     </footer>
+    <script>
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.querySelector('.progress-bar').style.width = scrolled + '%';
+        });
+    </script>
 </body>
 </html>
